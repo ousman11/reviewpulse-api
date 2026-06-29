@@ -1,0 +1,18 @@
+services:
+  reviewpulse-api:
+    build: .
+    image: reviewpulse-api:latest
+    container_name: reviewpulse-api
+    ports:
+      - "8080:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - cicd-network
+
+networks:
+  cicd-network:
+    name: cicd-network

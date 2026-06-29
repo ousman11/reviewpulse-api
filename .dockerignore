@@ -1,0 +1,17 @@
+.git/
+.github/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+.env
+.DS_Store
+.terraform/
+*.tfstate
+*.tfstate.*
+infra/tfplan
+monitoring/grafana/dashboards/*.tmp
