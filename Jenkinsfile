@@ -104,11 +104,11 @@ pipeline {
                     docker rm -f reviewpulse-smoke 2>/dev/null || true
                     docker run -d --name reviewpulse-smoke --network cicd-network -p 8001:8000 ${IMAGE_NAME}:${IMAGE_TAG}
                     sleep 5
-                    curl -f ${STAGING_URL}/health
-                    curl -f -X POST ${STAGING_URL}/predict \
+                    curl -f http://reviewpulse-smoke:8000/health
+                    curl -f -X POST http://reviewpulse-smoke:8000/predict \
                         -H 'Content-Type: application/json' \
                         -d '{"text":"Excellent produit"}'
-                    curl -f ${STAGING_URL}/metrics | grep sentiment_predictions_total
+                    curl -f http://reviewpulse-smoke:8000/metrics | grep sentiment_predictions_total
                     docker rm -f reviewpulse-smoke
                 '''
             }
